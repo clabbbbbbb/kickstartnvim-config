@@ -2,7 +2,6 @@
 --  I promise not to create any merge conflicts in this directory :)
 --
 -- See the kickstart.nvim README for more information
-local debugpy_path = vim.fs.joinpath(vim.fn.stdpath 'data', 'mason', 'packages', 'debugpy', 'venv', 'Scripts', 'python.exe')
 
 return {
   {
@@ -13,7 +12,10 @@ return {
     'mfussenegger/nvim-dap-python',
     lazy = false,
     dependencies = { 'mfussenegger/nvim-dap' },
-    require('dap-python').setup(debugpy_path),
+    config = function()
+      local debugpy_path = vim.fs.joinpath(vim.fn.stdpath 'data', 'mason', 'packages', 'debugpy', 'venv', 'Scripts', 'python.exe')
+      require('dap-python').setup(debugpy_path)
+    end,
   },
   { 'rcarriga/nvim-dap-ui', dependencies = { 'mfussenegger/nvim-dap', 'nvim-neotest/nvim-nio' } },
   {
